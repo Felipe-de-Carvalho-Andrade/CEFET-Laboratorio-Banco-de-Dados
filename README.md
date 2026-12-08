@@ -1,152 +1,53 @@
-# Laboratório de Banco de Dados - CEFET-MG
+# Laboratório de Banco de Dados — CEFET-MG
 
-Este repositório contém as soluções das atividades práticas realizadas na disciplina de **Banco de Dados**, integrante do curso de **Redes de Computadores** no Centro Federal de Educação Tecnológica de Minas Gerais (**CEFET-MG**).
+Scripts SQL e diagramas das aulas práticas de Banco de Dados (CEFET-MG), em PostgreSQL/PL-pgSQL. Cada aula modela um domínio diferente (navios, rede social, estoque, treinamento, ateliê, congresso científico, entre outros) e implementa esse modelo com DDL, dados de exemplo e consultas.
 
-O objetivo deste material é documentar o aprendizado em modelagem (conceitual, lógica e física), manipulação de dados (DML), definição de estrutura (DDL) e programação procedural em banco de dados utilizando o SGBD PostgreSQL.
+Não há aula 13 no repositório — não houve conteúdo registrado para essa aula.
 
----
+## Stack
 
-## 🛠️ Tecnologias e Ferramentas
+SQL, PL/pgSQL, PostgreSQL. O script da aula 15 usa `dblink` para conectar bancos diferentes.
 
-| Categoria | Ferramentas Utilizadas |
-| :--- | :--- |
-| **SGBD** | [PostgreSQL](https://www.postgresql.org/) |
-| **Linguagens** | SQL (DML, DDL, DCL) e [PL/pgSQL](https://www.postgresql.org/docs/current/plpgsql.html) |
-| **Modelagem** | [pgModeler](https://pgmodeler.io/) e [Draw.io](https://app.diagrams.net/) |
-| **Gerenciamento** | [pgAdmin 4](https://www.pgadmin.org/) |
+## Estrutura
 
----
+Cada `aula-NN/` segue o mesmo padrão de nomes:
 
-## 📂 Estrutura do Repositório
+- `schema.sql` — criação das tabelas (quando a aula introduz um banco novo).
+- `queries.sql` — consultas e funções sobre o banco daquela aula.
+- `diagrama/` — diagrama ER (fonte `.dia` e exportação em imagem), quando a aula trabalhou modelagem.
 
-Abaixo está a organização das pastas. Cada diretório contém os scripts `.sql` de criação/consulta e os diagramas gerados.
+Quando esse padrão não se aplica (reaproveitamento de schema, dependência de outra aula), isso está explicado na tabela abaixo e na seção "Como rodar". A única exceção com README próprio é a [`aula-12/`](aula-12/), que depende de um schema externo de terceiros — detalhe de reprodução longo demais para uma linha de tabela.
 
-```text
-.
-├── 📂 Aula02/          # Modelagem Conceitual (DER) - Concurso Público
-├── 📂 Aula03/          # Projeto Lógico - Controle de Navios
-├── 📂 Aula05/          # Implementação DDL - Rede Social Conecte-se
-├── 📂 Aula06/          # Consultas DML - Gestão de Estoque
-├── 📂 Aula07/          # Junções Complexas (Joins) - Sistema Treinamento
-├── 📂 Aula08/          # Views e Joins - Atelier de Costura
-├── 📂 Aula09/          # Programação Procedural - Banco EMI
-├── 📂 Aula10/          # Lógica de Funções - Livraria
-├── 📂 Aula11/          # DCL (Segurança) e Visões de Acesso
-├── 📂 Aula12/          # Gatilhos (Triggers) - Automação de Estoque
-├── 📂 Aula13/          # Auditoria e Integridade - E-commerce
-├── 📂 Aula14/          # Regras de Negócio - Sistema de Congressos
-├── 📂 Aula15/          # Transações e dblink (Multi-bancos)
-├── 📂 Aula16/          # Projeto Final - JOBS
-├── 📄 Enunciados/      # Documentação original (PDFs)
-└── 📄 README.md        # Documentação principal do repositório
+| Aula | Tema | Conteúdo |
+|---|---|---|
+| [02](aula-02/) | Modelagem conceitual | Diagrama ER, sem SQL |
+| [03](aula-03/) | Controle de navios | Schema + diagrama |
+| [04](aula-04/) | Rede social | Schema + consultas |
+| [05](aula-05/) | Estoque / fornecimento | Schema + consultas |
+| [06](aula-06/) | Treinamento de empregados | Schema + consultas |
+| [07](aula-07/) | Ateliê de costura | Schema + consultas |
+| [08](aula-08/) | Bandas e músicos (EMI) | Schema + consultas + diagrama |
+| [09](aula-09/) | Livraria universitária | Schema + consultas |
+| [10](aula-10/) | Livraria universitária (cont.) | Mesmo schema da aula 09, novas consultas |
+| [11](aula-11/) | Livraria universitária (cont.) | Mesmo schema da aula 09, novas consultas |
+| [12](aula-12/) | Consultas sobre base de benchmark (DS2) | Consultas sobre schema de terceiros, não versionado |
+| [14](aula-14/) | Congresso científico | Schema + consultas |
+| [15](aula-15/) | Laboratório de dblink | Consultas remotas sobre as bases das aulas 07 e 09–11 (em dupla) |
+| [16](aula-16/) | Jobs e triggers | Schema + trigger de validação (em dupla) |
+
+Enunciados de cada aula: [`enunciados/`](enunciados/).
+
+## Como rodar
+
+Os scripts assumem uma instância local de PostgreSQL. Para uma aula com `schema.sql`:
+
+```bash
+psql -U postgres -d nome_do_banco -f aula-NN/schema.sql
+psql -U postgres -d nome_do_banco -f aula-NN/queries.sql
 ```
 
----
+A aula 12 depende do schema do [DS2](https://github.com/dvdstore/ds21) (ver [`aula-12/README.md`](aula-12/README.md)); as aulas 09–11 compartilham o mesmo `schema.sql`; a aula 15 depende dos bancos das aulas 07 e 09 já criados. Os detalhes de cada caso estão no README da respectiva aula.
 
-## 📘 Projetos e Atividades Desenvolvidas
+## Autoria
 
-### 🔹 Aula 02 – Modelagem Conceitual: Concurso Público
-- Construção de Diagrama Entidade-Relacionamento (DER).
-- Definição de atributos-chave e restrições estruturais.
-- Aplicação de cardinalidade e especialização/generalização.
-
----
-
-### 🔹 Aula 03 – Projeto Lógico: Controle de Navios
-- Engenharia reversa: Mapeamento de esquema relacional para DER.
-- Transformação de modelo conceitual para lógico (Modelo Relacional).
-- Implementação física no PostgreSQL com restrições de integridade.
-
----
-
-### 🔹 Aula 05 – Rede Social "Conecte-se"
-- Modelagem de auto-relacionamento (sistema de seguidores).
-- Implementação de scripts DDL para criação de tabelas e relacionamentos.
-- Testes iniciais de inserção e consistência de dados.
-
----
-
-### 🔹 Aula 06 – Banco de Dados de Estoque
-- Consultas DML básicas e filtros avançados (`WHERE`).
-- Operações de ordenação e eliminação de duplicatas (`DISTINCT`).
-- Relatórios de fornecedores, peças e projetos.
-
----
-
-### 🔹 Aula 07 – Sistema de Treinamento: Junções
-- Prática intensiva com Álgebra Relacional: `INNER`, `LEFT`, `RIGHT` e `FULL JOIN`.
-- Agregações complexas e filtragem de grupos (`GROUP BY` / `HAVING`).
-- Seleção de dados em ordem crescente e decrescente.
-
----
-
-### 🔹 Aula 08 – Gestão de Atelier de Costura
-- Modelagem completa de processos de pedidos, trajes e materiais.
-- Uso de `NATURAL JOIN` e consultas para pedidos pendentes.
-- Criação de **Views** para simplificar o cálculo de consumo de tecidos.
-
----
-
-### 🔹 Aula 09 – Programação SQL: Banco EMI
-- Introdução à linguagem **PL/pgSQL**.
-- Desenvolvimento de *Stored Procedures* e funções procedurais.
-- Formatação de mensagens dinâmicas para eventos musicais.
-
----
-
-### 🔹 Aula 10 – Livraria: Funções Avançadas
-- Lógica de programação para somatória de encomendas por mês.
-- Manipulação de strings e agrupamento dinâmico por palavra-chave.
-- Cálculo de tempo entre datas para identificação de atrasos.
-
----
-
-### 🔹 Aula 11 – Segurança e Autorização
-- Gestão de acessos: Criação de Usuários e Grupos (`ROLES`).
-- Controle de privilégios com comandos `GRANT` e `REVOKE`.
-- Utilização de **Views** para mascaramento e segurança de dados sensíveis.
-
----
-
-### 🔹 Aula 12 – Automação com Triggers
-- Implementação de gatilhos para controle automático de estoque de livros.
-- Sincronização entre tabelas de pedidos e tabelas de saldo físico.
-- Automação de inserções em tabelas dependentes.
-
----
-
-### 🔹 Aula 13 – E-commerce: Integridade e Scripts
-- Execução de scripts complexos via terminal Shell (`.sh`).
-- Auditoria de integridade comparando vendas registradas vs. estoque vendido.
-- Análise de comportamento de compra de categorias específicas.
-
----
-
-### 🔹 Aula 14 – Sistema de Congressos
-- Alteração dinâmica de estrutura para suporte a revisores e autores.
-- Funções para distribuição equilibrada de carga de trabalho entre revisores.
-- Simulação de disparo de e-mails via Triggers pós-revisão.
-
----
-
-### 🔹 Aula 15 – Transações e Dblink
-- Controle transacional robusto: `COMMIT`, `ROLLBACK` e `SAVEPOINT`.
-- Uso de **Sequences** para gerenciamento centralizado de IDs.
-- Integração e consulta entre bases de dados distintas via `dblink`.
-
----
-
-### 🔹 Aula 16 – Projeto JOBS: Regras de Negócio
-- Implementação de histórico automático de movimentação de funcionários.
-- Regras de validação para cursos baseadas em cargo e custo.
-- Simulação de comunicação entre funcionários e supervisores.
-
----
-
-## 👨‍💻 Felipe de Carvalho Andrade
-
-Desenvolvido como parte das atividades da disciplina de Banco de Dados.
-Curso de Redes de Computadores — **CEFET-MG**
-
----
-> Repositório com fins exclusivamente acadêmicos.
+Felipe de Carvalho Andrade.
